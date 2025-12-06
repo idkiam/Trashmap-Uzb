@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>TrashMap Узбекистан — места для мусора на карте</title>
+  <meta name="author" content="Ихлас Аразмедов">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:title" content="TrashMap Узбекистан — автор: Ихлас Аразмедов">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>TrashMap Узбекистан</h1>
+    <p>Обозначьте мусор на карте</p>
+    <p style="font-size:16px; margin-top:6px; opacity:0.9;">
+      Автор: <b>Ихлас Аразмедов</b>
+    </p>
+  </div>
+
+  <div id="map"></div>
+
+  <button id="add-btn">+ Добавить место для мусора</button>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close">×</span>
+      <h2>Добавить место для мусора</h2>
+      <form id="trash-form">
+        <textarea id="desc" placeholder="Что за мусор? (пластик, шины, строительные отходы)" required></textarea>
+        <input type="file" id="photo" accept="image/*" capture="camera">
+        <button type="button" id="get-loc">Определение местоположения</button>
+        <p id="loc-status">Местоположение еще не определено</p>
+        <button type="submit" id="send-btn" disabled>Размещение на карте</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 TrashMap Узбекистан • Автор <b>Ихлас Аразмедов</b>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
